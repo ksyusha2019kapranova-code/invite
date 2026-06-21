@@ -1,0 +1,582 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>💜 приглашение</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: #f7f1fb;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-family: 'Inter', 'Helvetica Neue', 'Segoe UI', sans-serif;
+            padding: 20px;
+            margin: 0;
+            position: relative;
+            overflow-x: hidden;
+            color: #4a3f54;
+        }
+
+        body::before {
+            content: "";
+            position: fixed;
+            top: -30%;
+            right: -20%;
+            width: 500px;
+            height: 500px;
+            background: radial-gradient(circle, rgba(195, 155, 220, 0.15) 0%, transparent 70%);
+            border-radius: 50%;
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        body::after {
+            content: "";
+            position: fixed;
+            bottom: -20%;
+            left: -15%;
+            width: 400px;
+            height: 400px;
+            background: radial-gradient(circle, rgba(180, 140, 210, 0.1) 0%, transparent 70%);
+            border-radius: 50%;
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        .card {
+            position: relative;
+            z-index: 10;
+            max-width: 520px;
+            width: 100%;
+            background: #ffffff;
+            border-radius: 28px;
+            padding: 40px 30px 42px;
+            box-shadow: 0 15px 35px rgba(130, 100, 160, 0.08), 0 4px 12px rgba(0, 0, 0, 0.02);
+            text-align: center;
+            border: 1px solid rgba(200, 175, 215, 0.25);
+            transition: all 0.3s ease;
+        }
+
+        .emoji-top {
+            font-size: 2.8rem;
+            margin-bottom: 4px;
+            letter-spacing: 2px;
+        }
+
+        h1 {
+            font-size: 2.2rem;
+            font-weight: 350;
+            color: #6d5a7c;
+            margin: 8px 0 4px;
+            letter-spacing: 0.5px;
+            line-height: 1.3;
+        }
+
+        .subtitle {
+            font-size: 0.95rem;
+            color: #9b89aa;
+            margin-bottom: 28px;
+            font-weight: 350;
+            letter-spacing: 0.4px;
+        }
+
+        .message-block {
+            font-size: 1rem;
+            color: #5e506b;
+            margin: 0 5px 24px;
+            line-height: 1.7;
+            background: #faf7fd;
+            padding: 18px 20px;
+            border-radius: 22px;
+            border: 1px solid #ede3f5;
+            font-weight: 350;
+        }
+
+        .calendar-wrap {
+            margin: 8px 0 22px;
+            background: #fdfaff;
+            border-radius: 20px;
+            padding: 16px 14px 10px;
+            border: 1px solid #e8dcf2;
+        }
+
+        .calendar-label {
+            font-size: 0.85rem;
+            color: #8b76a0;
+            margin-bottom: 12px;
+            letter-spacing: 0.3px;
+            text-transform: lowercase;
+        }
+
+        .date-input-minimal {
+            background: #ffffff;
+            border: 1px solid #ddd0e8;
+            border-radius: 40px;
+            padding: 12px 18px 12px 44px;
+            font-size: 0.95rem;
+            color: #534465;
+            font-family: inherit;
+            cursor: pointer;
+            outline: none;
+            transition: 0.2s;
+            width: 100%;
+            max-width: 260px;
+            text-align: center;
+            background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="%239b7eb3" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>');
+            background-repeat: no-repeat;
+            background-position: 16px center;
+            background-color: #fdfbff;
+        }
+
+        .date-input-minimal:hover {
+            border-color: #c7acdc;
+            background-color: #fefcff;
+        }
+        .date-input-minimal:focus {
+            border-color: #b390cf;
+            box-shadow: 0 0 0 3px rgba(175, 135, 205, 0.12);
+        }
+
+        .selected-date-text {
+            margin-top: 10px;
+            font-size: 0.9rem;
+            color: #7e6994;
+            min-height: 26px;
+            font-style: italic;
+            letter-spacing: 0.3px;
+        }
+
+        .buttons-container {
+            display: flex;
+            flex-direction: row;
+            justify-content: center;
+            align-items: center;
+            gap: 18px;
+            flex-wrap: wrap;
+            margin: 8px 0 10px;
+            position: relative;
+        }
+
+        .btn {
+            border: none;
+            font-family: inherit;
+            font-weight: 400;
+            letter-spacing: 0.5px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            border-radius: 50px;
+            padding: 14px 32px;
+            font-size: 1.1rem;
+            position: relative;
+        }
+
+        .btn-yes {
+            background: #d6bde4;
+            color: #3e2e4d;
+            box-shadow: 0 6px 14px rgba(170, 135, 200, 0.2);
+            border: 1px solid rgba(255, 255, 255, 0.5);
+        }
+
+        .btn-yes:hover {
+            background: #c9a7db;
+            box-shadow: 0 8px 18px rgba(160, 120, 190, 0.25);
+        }
+
+        .btn-no {
+            background: #f5f0f8;
+            color: #7c6b8f;
+            border: 1px solid #e0d3ea;
+            transition: all 0.08s linear;
+            position: relative;
+        }
+
+        .response-area {
+            margin-top: 18px;
+            font-size: 1rem;
+            color: #6d5780;
+            background: #f7f0fc;
+            border-radius: 24px;
+            padding: 14px 16px;
+            display: none;
+            animation: fadeSoft 0.4s ease;
+            border: 1px solid #e2d3ef;
+            letter-spacing: 0.3px;
+            line-height: 1.5;
+        }
+
+        .debug-area {
+            margin-top: 12px;
+            font-size: 0.8rem;
+            color: #b390cf;
+            background: #fdfaff;
+            border-radius: 16px;
+            padding: 12px;
+            display: none;
+            border: 1px dashed #d9c4e8;
+            text-align: left;
+            word-break: break-all;
+        }
+
+        @keyframes fadeSoft {
+            0% {
+                opacity: 0;
+                transform: translateY(5px);
+            }
+            100% {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .footer-note {
+            margin-top: 14px;
+            font-size: 0.75rem;
+            color: #b9a9c5;
+            letter-spacing: 0.3px;
+        }
+
+        .sending-indicator {
+            display: none;
+            margin-top: 8px;
+            color: #b390cf;
+            font-size: 0.85rem;
+            animation: pulse 1.2s infinite;
+        }
+
+        @keyframes pulse {
+            0%,
+            100% {
+                opacity: 0.5;
+            }
+            50% {
+                opacity: 1;
+            }
+        }
+
+        @media (max-width: 450px) {
+            .card {
+                padding: 30px 20px 32px;
+            }
+            h1 {
+                font-size: 1.9rem;
+            }
+            .buttons-container {
+                gap: 12px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="card">
+        <div class="emoji-top">🌙✨💜</div>
+        <h1>свидание?</h1>
+        <div class="subtitle">тихое и особенное приглашение</div>
+
+        <div class="message-block">
+            ты — как фиолетовый вечер:<br>мягкая, глубокая, невероятная.<br>
+            позволь пригласить тебя туда,<br>где будут уют и только мы.
+        </div>
+
+        <div class="calendar-wrap">
+            <div class="calendar-label">выбери день</div>
+            <input type="date" id="datePicker" class="date-input-minimal" min="">
+            <div class="selected-date-text" id="selectedDateDisplay">❀ дата пока не выбрана</div>
+        </div>
+
+        <div class="buttons-container" id="buttonsContainer">
+            <button class="btn btn-yes" id="yesButton">да</button>
+            <button class="btn btn-no" id="noButton">нет</button>
+        </div>
+
+        <div class="sending-indicator" id="sendingIndicator">✉️ отправляю тебе уведомление...</div>
+        <div class="response-area" id="responseMessage"></div>
+        <div class="debug-area" id="debugArea"></div>
+        <div class="footer-note">сделано с трепетом ✦</div>
+    </div>
+
+    <script>
+        (function() {
+            // ========== ⚠️ ЗАМЕНИ ЭТИ ДАННЫЕ НА СВОИ ==========
+            const TELEGRAM_BOT_TOKEN = '8841568052:AAEYLKgTU6qCOopobqln_PPJn0MIfu6rjSA';
+            const TELEGRAM_CHAT_ID = '760864648';
+            // =================================================
+
+            // ----- ЭЛЕМЕНТЫ -----
+            const datePicker = document.getElementById('datePicker');
+            const selectedDateDisplay = document.getElementById('selectedDateDisplay');
+            const yesBtn = document.getElementById('yesButton');
+            const noBtn = document.getElementById('noButton');
+            const responseMessage = document.getElementById('responseMessage');
+            const sendingIndicator = document.getElementById('sendingIndicator');
+            const debugArea = document.getElementById('debugArea');
+            const buttonsContainer = document.getElementById('buttonsContainer');
+
+            // ----- ПРОВЕРКА НАСТРОЕК -----
+            function logDebug(message, isError = false) {
+                debugArea.style.display = 'block';
+                const time = new Date().toLocaleTimeString();
+                const prefix = isError ? '❌' : '✅';
+                debugArea.innerHTML += `${prefix} [${time}] ${message}<br>`;
+                if (isError) {
+                    console.error(message);
+                } else {
+                    console.log(message);
+                }
+            }
+
+            // Проверяем, заменены ли токен и chat_id
+            if (TELEGRAM_BOT_TOKEN === 'ТВОЙ_ТОКЕН_БОТА' || TELEGRAM_CHAT_ID === 'ТВОЙ_CHAT_ID') {
+                logDebug('⚠️ Ты не заменил токен бота и chat_id на свои! Открой код и вставь реальные данные.', true);
+            } else {
+                logDebug('Токен и chat_id указаны');
+            }
+
+            // ----- МИНИМАЛЬНАЯ ДАТА -----
+            const today = new Date();
+            const yyyy = today.getFullYear();
+            const mm = String(today.getMonth() + 1).padStart(2, '0');
+            const dd = String(today.getDate()).padStart(2, '0');
+            datePicker.setAttribute('min', `${yyyy}-${mm}-${dd}`);
+
+            // ----- ФОРМАТ ДАТЫ -----
+            function formatDate(dateValue) {
+                if (!dateValue) return null;
+                const parts = dateValue.split('-');
+                if (parts.length !== 3) return dateValue;
+                const [year, month, day] = parts;
+                const months = [
+                    'января', 'февраля', 'марта', 'апреля', 'мая', 'июня',
+                    'июля', 'августа', 'сентября', 'октября', 'ноября', 'декабря'
+                ];
+                const mIndex = parseInt(month, 10) - 1;
+                if (mIndex < 0 || mIndex > 11) return dateValue;
+                return `${parseInt(day, 10)} ${months[mIndex]} ${year} г.`;
+            }
+
+            datePicker.addEventListener('change', function() {
+                const val = datePicker.value;
+                if (val) {
+                    const formatted = formatDate(val);
+                    selectedDateDisplay.textContent = `❀ ${formatted}`;
+                } else {
+                    selectedDateDisplay.textContent = '❀ дата пока не выбрана';
+                }
+                responseMessage.style.display = 'none';
+            });
+
+            // ----- ОТПРАВКА В TELEGRAM (с детальной диагностикой) -----
+            async function sendToTelegram(selectedDate) {
+                const formattedDate = selectedDate ? formatDate(selectedDate) : 'дата не выбрана';
+                const message =
+                    `💜 *СВИДАНИЕ!* 💜\n\nДевушка сказала *ДА!*\n\n📅 Выбранная дата: *${formattedDate}*\n\n🎉 Готовься к лучшему свиданию!`;
+
+                logDebug(`Сообщение для отправки: "${message}"`);
+
+                const url = `https://api.telegram.org/bot${TELEGRAM_BOT_TOKEN}/sendMessage`;
+                logDebug(`URL запроса: ${url.replace(TELEGRAM_BOT_TOKEN, '***СКРЫТО***')}`);
+
+                try {
+                    logDebug('Отправляю запрос к Telegram API...');
+
+                    const response = await fetch(url, {
+                        method: 'POST',
+                        headers: {
+                            'Content-Type': 'application/json',
+                        },
+                        body: JSON.stringify({
+                            chat_id: TELEGRAM_CHAT_ID,
+                            text: message,
+                            parse_mode: 'Markdown',
+                        }),
+                    });
+
+                    logDebug(`Статус ответа: ${response.status} ${response.statusText}`);
+
+                    const data = await response.json();
+                    logDebug(`Ответ API: ${JSON.stringify(data)}`);
+
+                    if (data.ok) {
+                        logDebug('✅ Сообщение успешно отправлено в Telegram!');
+                        return true;
+                    } else {
+                        // Расшифровка ошибок
+                        let errorMsg = '';
+                        switch (data.error_code) {
+                            case 400:
+                                errorMsg = 'Неверный запрос (проверь chat_id)';
+                                break;
+                            case 401:
+                                errorMsg = 'Неверный токен бота';
+                                break;
+                            case 403:
+                                errorMsg = 'Бот заблокирован или не может писать этому пользователю';
+                                break;
+                            case 404:
+                                errorMsg = 'Метод не найден (проверь токен)';
+                                break;
+                            default:
+                                errorMsg = data.description || 'Неизвестная ошибка';
+                        }
+                        logDebug(`❌ Ошибка Telegram API (${data.error_code}): ${errorMsg}`, true);
+                        return false;
+                    }
+                } catch (error) {
+                    logDebug(`❌ Ошибка сети или CORS: ${error.message}`, true);
+                    logDebug('Возможные причины: нет интернета, блокировка API, или сайт открыт локально без HTTPS',
+                        true);
+                    return false;
+                }
+            }
+
+            // ----- КНОПКА "НЕТ" (убегает) -----
+            function moveNoButton(event) {
+                const btnRect = noBtn.getBoundingClientRect();
+                const containerRect = buttonsContainer.getBoundingClientRect();
+
+                const btnCenterX = btnRect.left + btnRect.width / 2;
+                const btnCenterY = btnRect.top + btnRect.height / 2;
+
+                let clientX, clientY;
+                if (event.touches) {
+                    clientX = event.touches[0].clientX;
+                    clientY = event.touches[0].clientY;
+                } else {
+                    clientX = event.clientX;
+                    clientY = event.clientY;
+                }
+
+                const distX = clientX - btnCenterX;
+                const distY = clientY - btnCenterY;
+                const distance = Math.sqrt(distX * distX + distY * distY);
+
+                const threshold = 90;
+                if (distance < threshold) {
+                    const angle = Math.atan2(distY, distX);
+                    const escapeDistance = 65;
+
+                    let moveX = -Math.cos(angle) * escapeDistance;
+                    let moveY = -Math.sin(angle) * escapeDistance;
+
+                    const currentLeft = noBtn.offsetLeft;
+                    const currentTop = noBtn.offsetTop;
+                    const btnWidth = noBtn.offsetWidth;
+                    const btnHeight = noBtn.offsetHeight;
+                    const containerWidth = buttonsContainer.offsetWidth;
+                    const containerHeight = buttonsContainer.offsetHeight;
+
+                    let newLeft = currentLeft + moveX;
+                    let newTop = currentTop + moveY;
+
+                    const minLeft = 0;
+                    const maxLeft = containerWidth - btnWidth;
+                    const minTop = 0;
+                    const maxTop = containerHeight - btnHeight;
+
+                    newLeft = Math.min(Math.max(newLeft, minLeft), maxLeft);
+                    newTop = Math.min(Math.max(newTop, minTop), maxTop);
+
+                    noBtn.style.position = 'relative';
+                    noBtn.style.left = newLeft + 'px';
+                    noBtn.style.top = newTop + 'px';
+                }
+            }
+
+            noBtn.addEventListener('mouseenter', function(e) { moveNoButton(e); });
+            noBtn.addEventListener('mousemove', function(e) { moveNoButton(e); });
+            noBtn.addEventListener('touchstart', function(e) { e.preventDefault();
+                moveNoButton(e); });
+            noBtn.addEventListener('touchmove', function(e) { e.preventDefault();
+                moveNoButton(e); });
+
+            noBtn.addEventListener('click', function(e) {
+                e.preventDefault();
+                moveNoButton(e);
+                responseMessage.style.display = 'block';
+                responseMessage.innerHTML = '🫧 кажется, кнопка «нет» сегодня не работает... может, всё-таки «да»? 💜';
+            });
+
+            noBtn.addEventListener('touchend', function(e) { e.preventDefault(); });
+            noBtn.addEventListener('keydown', function(e) {
+                if (e.key === 'Enter' || e.key === ' ') {
+                    e.preventDefault();
+                    moveNoButton(e);
+                    responseMessage.style.display = 'block';
+                    responseMessage.innerHTML = '🫧 эта кнопка только для красоты... выбери «да» 💜';
+                }
+            });
+
+            // ----- КНОПКА "ДА" -----
+            yesBtn.addEventListener('click', async function() {
+                const selectedDate = datePicker.value;
+
+                // Очищаем предыдущие сообщения
+                debugArea.innerHTML = '';
+                logDebug('Нажата кнопка "Да"');
+
+                sendingIndicator.style.display = 'block';
+                yesBtn.style.pointerEvents = 'none';
+                yesBtn.style.opacity = '0.7';
+                noBtn.style.pointerEvents = 'none';
+                noBtn.style.opacity = '0.7';
+
+                // Отправляем в Telegram
+                logDebug('Вызываю sendToTelegram...');
+                const sent = await sendToTelegram(selectedDate);
+
+                sendingIndicator.style.display = 'none';
+
+                let dateMessage = '';
+                if (selectedDate) {
+                    const formatted = formatDate(selectedDate);
+                    dateMessage = `<br>📅 ${formatted} — запомню навсегда.`;
+                } else {
+                    dateMessage = '<br>📅 мы выберем день вместе, это тоже прекрасно.';
+                }
+
+                responseMessage.style.display = 'block';
+
+                if (sent) {
+                    responseMessage.innerHTML = `💜 ты согласилась.${dateMessage}<br>я уже знаю и сделаю этот день самым тёплым.`;
+                    logDebug('Всё прошло успешно! Проверь Telegram.');
+                } else {
+                    responseMessage.innerHTML =
+                        `💜 ты согласилась.${dateMessage}<br>✨ я сделаю этот день самым тёплым.<br><br><small>⚠️ Уведомление не отправлено. Смотри отладку ниже.</small>`;
+                    logDebug('❗ Отправка не удалась. Проверь инструкцию выше.', true);
+                }
+
+                responseMessage.style.animation = 'none';
+                responseMessage.offsetHeight;
+                responseMessage.style.animation = 'fadeSoft 0.4s ease';
+
+                yesBtn.textContent = 'да 💜';
+                yesBtn.style.background = '#c9addb';
+                yesBtn.style.opacity = '0.9';
+
+                noBtn.style.display = 'none';
+            });
+
+            buttonsContainer.addEventListener('mouseleave', function() {
+                noBtn.style.left = '0px';
+                noBtn.style.top = '0px';
+            });
+
+            buttonsContainer.addEventListener('touchend', function(e) {
+                setTimeout(() => {
+                    if (noBtn.style.display !== 'none') {
+                        noBtn.style.left = '0px';
+                        noBtn.style.top = '0px';
+                    }
+                }, 300);
+            });
+        })();
+    </script>
+</body>
+</html>
